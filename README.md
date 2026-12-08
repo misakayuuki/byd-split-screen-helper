@@ -5,9 +5,16 @@
 ## 功能
 
 - 列出所有已安装应用（含图标、名称、包名）
-- 一键添加应用到三分屏白名单
+- 一键添加应用到三分屏或七分屏白名单
 - 开机自动恢复自定义白名单（无需 root）
 - 实时显示当前白名单状态
+
+## 使用说明
+
+1. 安装 APK 后打开应用
+2. 点击应用右侧的「➕三分屏」或「➕七分屏」按钮添加
+3. **添加后需要重启车机**，自定义应用才会出现在分屏选择列表中
+4. 重启后 App 会自动恢复你添加的白名单
 
 ## 原理
 
@@ -23,12 +30,12 @@ App → ServiceManager.getService("activity_task")
     → mPrimaryActivityList.add(packageName)
 ```
 
-## 限制
+## 支持状态
 
-- 三分屏：✅ 支持动态添加
-- 七分屏：⚠️ 系统未暴露独立接口（`mSecondAppList` 仅硬编码初始化）
-- 持久化：通过 SharedPreferences 保存 + BOOT_COMPLETED 广播恢复
-- 重启后系统会重置白名单，App 在开机后自动恢复自定义列表
+- 三分屏：✅ 支持
+- 七分屏：✅ 支持
+- 持久化：✅ SharedPreferences + BOOT_COMPLETED 自动恢复
+- Root：不需要
 
 ## 兼容性
 
@@ -39,7 +46,6 @@ App → ServiceManager.getService("activity_task")
 ## 构建
 
 ```bash
-# 使用 Android SDK 工具链手动编译
 aapt2 compile --dir app/src/main/res -o build/compiled
 aapt2 link -o build/base.apk -I android.jar --manifest AndroidManifest.xml --java gen/ *.flat
 javac -source 1.8 -target 1.8 -classpath android.jar -d obj/ **/*.java
