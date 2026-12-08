@@ -1,0 +1,18 @@
+# Build output
+build/
+*.apk
+*.dex
+*.class
+*.flat
+
+# IDE
+.idea/
+*.iml
+.local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Screenshots
+screenshot*.png
